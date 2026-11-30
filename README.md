@@ -1,259 +1,284 @@
 # Better Notes
 
-**English** | [中文](README.zh-CN.md)
+[English](README.en.md) | **中文**
 
-![Better Notes. Make projects easy for people to read and for AI to pick up.](better-notes-cover.png)
+![Better Notes。让人读得明白，让 AI 接得下去。](better-notes-cover.png)
 
-> **Make projects easy for people to read and for AI to pick up.**  
-> Bring the way people read project notes and the rules AI follows to resume work into one set of documents.
+> **让人读得明白，让 AI 接得下去。**  
+> 把人类项目笔记的阅读实践，与 AI 的读取和接续规则，放进同一套项目上下文。
 
-Better Notes is a skill for AI agents. It gives people and AI a shared set of rules for organizing and reading documents as a project progresses.
+Better Notes 是一份给 AI Agent 用的技能：用一套人机共用的**项目组织与阅读协议**，管理持续推进的项目上下文。
 
-It covers where documents go, what to call them, what the AI reads first, where people can review the evidence, and where confirmed results go. A collaborator, a new AI session, or your future self can follow the same documents and see how the project got here.
+它把人类项目笔记的清晰、可读、可判断，与 AI 所需的明确顺序、层级依赖和可接续性，放进同一套项目文档。
 
-It’s designed for people who work with AI on complex projects such as research, product proposals, consulting, and course development. The focus is on making each active project easy to understand and continue.
+它不只管文档放哪、叫什么，还管AI先读什么、人从哪里判断、结论写回哪里，以及下一轮如何接续。让AI按同一套规则读取和工作，也让人始终看得清项目的来龙去脉。
 
-The prompts and document names below are English translations for illustration. The current skill rules and naming vocabulary are in Chinese and specify Chinese naming conventions; English-language naming and prompts have not been separately validated. The diagrams contain Chinese text.
+适合和AI一起推进研究、产品方案、咨询交付、课程研发等复杂项目的人。**它服务的不是“把所有笔记管起来”，而是让一个项目进行中的 AI、协作者和未来的自己，都能读懂并接着做。**
 
-Current version `v1.0.1` · [Skill rules](SKILL.md) · [Naming vocabulary](REFERENCE.md)
+当前版本 `v1.0.1` · [技能规则](SKILL.md) · [命名词表](REFERENCE.md)
 
-## Why can it get harder for people to stay involved as AI does more?
+## AI 做得越多，人为什么反而越难参与？
 
-When you start a new AI session on a complex project, you may have to explain the background, what’s already been decided, why it was decided, and what comes next. Give the AI too little, and it fills gaps with guesses. Give it everything, and the context gets hard to work through.
+你让AI高水平完成一个项目时，是不是每次都要开个新会话，重新讲一遍项目背景、已经确认的结论、为什么这么定、下一步做什么。
 
-AI needs well-organized context to handle a complex project. When it generates and maintains that context on its own, people can have trouble reading it, finding the source of a problem, or making changes. Notes organized around one person’s habits can present a different challenge. That person knows how the pieces fit, while a new AI session may still need the background explained.
+讲少了，AI乱猜；讲多了，上下文爆炸。很多人以为，这只是自己的文档没整理好。
 
-![Two ways of organizing a project and their trade-offs. AI-managed context can be hard for people to review or debug. Notes arranged around personal habits can leave new AI sessions needing additional context.](better-notes-context-tradeoffs.png)
+其实不是，真正的问题是：**AI 做复杂项目时，需要高水平的上下文管理；但这套上下文往往由 AI自动生成，人很难阅读、检查和参与调整。**
 
-Better Notes records the project goals, groups and dependencies, summaries and details, current conclusions, and deprecated material in the directory structure, file numbering, names, and document contents.
+![两种项目整理方式的接续难题。完全交给 AI 时，人难以评审和定位问题；按个人习惯整理时，换一个 AI 会话仍要补背景。](better-notes-context-tradeoffs.png)
 
-**People review the same project documents that AI uses as working context.**
+**前一种情况，上下文有了，人却进不去；后一种情况，人能读，AI 却未必接得上。**
 
-![Two workflows share the same Markdown project documents. People read, check evidence, and decide what stands. AI reads in numbered order, opens relevant details, and writes back confirmed results.](better-notes-human-ai-context.png)
+Better Notes要解决的，就是这两端之间的平衡：把项目目标、分组、依赖、汇总与细节、有效结论和废弃状态，写进同一套目录、编号、文件名和正文约定里。
 
-## Three ways to use it
+它不是让 AI 独自维护一套人读不懂的材料，也不是为了人的阅读习惯，让 AI 每次重新猜测项目。
 
-| What you have | What Better Notes can help you do | What you keep |
+**同一份项目文档，既是人的阅读界面，也是 AI 的工作上下文。**
+
+![人机共用的项目上下文双环。人阅读和判断，AI 按编号读取并写回确认结果，两者共用同一套 Markdown 项目文档。](better-notes-human-ai-context.png)
+
+## 三种用法
+
+| 你现在有 | 可以让 Better Notes 帮你做什么 | 最后留下什么 |
 | --- | --- | --- |
-| An old project that has become disorganized | Work out where files belong and which versions are current. Propose a structure, list proposed renames and missing summaries, and flag decisions for you. | A project structure that people can understand and AI can pick up. |
-| A long article, a batch of materials, or an AI conversation with useful results | Put background, source material, analysis, proposals, and retrospectives into documents. Add an entry point that guides readers through them. | Project context you can review and work from after the original conversation ends. |
-| A new project that will keep moving | Start with the `00` top-level document. Add groups by milestone, read the relevant materials each round, and write confirmed results back. | A structure that grows with the work and records where to resume after each round. |
+| 一个已经变乱的旧项目 | 理清归属和新旧关系，给出整理方案、改名映射、待补汇总和待确认项。 | 人能重新读懂，AI 能重新接手的项目结构。 |
+| 一份长文、一批材料，或一段有成果的 AI 对话 | 把背景、原始材料、分析、方案和复盘拆成文档，补一个能带人读下去的入口。 | 不依赖原会话，也能检查和接续的项目上下文。 |
+| 一个会持续推进的新项目 | 先建 `00` 顶层，按里程碑开组，每轮读取相关材料，把确认的结果写回。 | 随项目生长的结构，以及每轮工作的接续位置。 |
 
-Each use gives scattered material enough structure for people and AI to follow it, check it, and build on it.
+三种用法指向同一件事：**把散落的材料，变成可理解、可检查、可接续的项目上下文。**
 
-## What changes when you reorganize an old project?
+## 一个旧项目，整理前后差在哪？
 
-Better Notes first reads the materials and proposes how to group, name, summarize, and retain them. Once you confirm the plan, the agent can work through the files in batches.
+如果你已经攒了一堆旧文档，不必从新建项目开始。Better Notes 会先读材料，再给出分类、命名、汇总和留痕方案；你确认后，它才分批整理。
 
-The project structure should tell people and AI **why the project started, where things stand, which conclusions still hold, and what to read next**.
+重点不是把目录变漂亮，而是让人和 AI 重新知道：**项目为什么做、目前做到哪里、哪些结论仍然有效、下一步应该读什么。**
 
-Take a user interview project. At first, readers have to work out which file to open first and which proposal is current. After reorganization, `00` introduces the project, research and proposals each have a summary, and source material, analysis, and old proposals have clear places.
+以「用户访谈」为例。整理前，材料都在，读者要自己辨认哪篇先看、哪份方案有效。整理后，`00` 带人进项目，调研和方案各有汇总，原始材料、分析和旧方案也有各自的位置。
 
-![Before and after organizing a user interview project. On the left are 17 files mixed together. On the right are 11 example documents grouped by project entry point, research, proposals, and closeout.](better-notes-before-after.png)
+![用户访谈项目整理前后对照。左侧是混放的 17 份文件，右侧是按项目入口、调研、方案和收尾组织的 11 份示例文档。](better-notes-before-after.png)
 
-Read the original documents before deciding what to merge and what to keep. Use the material you already have to write the missing entry point and summaries. Set aside uncertain versions or classifications for a person to decide.
+整理时先读原文，再决定哪些文件该归并、哪些要保留，并根据已有材料补写顶层和汇总。遇到无法确认的版本或归属，先列出来请人判断。
 
-The counts in the illustration are specific to this example. The new structure lets readers follow and check the relationships among the documents.
+这张图里的变化，不只是从 17 份文件变成 11 份文件，而是从“只能逐篇猜测”变成“可以沿着项目关系理解和检查”。
 
-## How numbering sets the context and reading order
+## 编号不是装饰，而是上下文层级和阅读顺序
 
-The same numbers and document levels help people understand the project and check its evidence. They help AI read in a consistent order, open details as needed, and record results where the next session can find them.
+人类项目笔记提供理解全貌、分辨用途和检查依据的阅读路径，AI 阅读协议提供稳定读取、按需展开和写回接续的执行路径。两者落在同一组编号和文档层级上：
 
-| Project structure | For people | For AI |
+| 项目结构 | 对人有什么用 | 对 AI 有什么用 |
 | --- | --- | --- |
-| `00` · Project entry point | See the goal, background, document map, current status, and next step. | Get the project context and reading order first. |
-| `X0` · Group summary | See what the group has concluded before opening individual documents. | Find the relevant group and choose which details to read. |
-| `X1–X9` · Detailed documents | Open the evidence or the document you want to revise. | Read the source records, analysis, or proposals relevant to the task. |
-| `90 / 95` · Retrospective and deprecated material | Distinguish lessons learned, current conclusions, and retired proposals. | Keep the closeout record and use current evidence for new work. |
+| `00 顶层` | 看懂目标、背景、内容地图、当前状态和下一步。 | 先获得必要的项目上下文和阅读顺序。 |
+| `X0 组内汇总` | 不读全部细节，也能知道一组已经得到什么结论。 | 先定位相关分组，再决定需要展开哪些材料。 |
+| `X1～X9 子文档` | 需要检查依据或修改内容时，打开对应细节。 | 只读取与当前任务有关的原始记录、分析或方案。 |
+| `90 / 95` | 分清经验、现行结论和已经废弃的方案。 | 避免把废弃材料当作当前依据，保留项目收尾状态。 |
 
-People can get the overall picture from `00`, and AI can use it to find the right group summary for the next round. People can follow the same path to set the scope and check what the AI read and wrote.
+`00` 是项目入口，也是上下文控制面板；`X0` 是组内工作地图；子文档承载具体材料；`9` 组负责复盘和废弃留痕。
 
-These conventions apply to new and old projects, long articles, meeting notes, and AI conversations. In each case, the rules specify numbers, names, reading order, and where results go.
+这就是“人机双友好”的具体含义：
 
-## Start a new project with three documents
+- **对人**，不必读完所有文件，才能知道项目在做什么。
+- **对 AI**，不必重新翻遍目录或找回旧会话，才能开始下一轮工作。
+- **对协作**，人可以给 AI 划定范围，也可以沿着同一条路径检查它读过什么、写回了什么。
 
-In a user interview project, start with `00` (the project entry point), then add `01` (background) and `02` (scope).
+**宽而不泛**：它能用于旧项目、新项目、长文、会议材料和 AI 对话，但每条规则都落在具体的编号、文件名、阅读顺序和写回位置上。
 
-When the interviews and analysis reach a milestone, summarize the research under `10`. Use those findings to develop the proposals in group `20`. At closeout, put the retrospective and deprecated proposals in group `9`.
+## 新项目，从三份文档开始
 
-**Create the entry point first and fill it in as the work progresses. Add groups when the project needs them.**
+以「用户访谈」项目为例，开工先写 `00. 顶层`，再补 `01. 背景` 和 `02. 边界`。
 
-![Three stages of a user interview project. Start with 00–02. Add 10–13 after interviews and analysis. Add 20, 21, 90, and 95 for proposals and closeout.](better-notes-project-growth-v06.png)
+访谈与分析告一段落后，把调研结论汇到 `10`，再用这些结论做 `20` 组的方案。项目收尾时，复盘和废弃方案归到 `9` 组。
 
-Here is an English translation of what the directory can look like later. The files sit in one folder, so you can start with the few required for the current stage. The English names illustrate the structure; they have not been validated against the current Chinese naming rules.
+**顶层先建立，内容后完善；分组按需生长，不提前建满。**
 
-```text
-User interviews/
-├── 00. Overview：Project navigation and reading order.md
-├── 01. Background：Why we are conducting these interviews.md
-├── 02. Scope：Questions for this round.md
-├── 10. Research：Research summary and reading guide.md
-├── 11. Records：Interview guide and participant overview.md
-├── 12. Records：Original interview notes.md
-├── 13. Analysis：User needs and points of disagreement.md
-├── 20. Proposals：Proposal summary and reading guide.md
-├── 21. Proposal：Initial product improvements.md
-├── 90. Retrospective：Project review and records.md
-└── 95. Deprecated：Previous interview plan.md
-```
+![用户访谈项目的三个阶段。开工写 00–02，访谈与分析后加入 10–13，方案与收尾后加入 20、21、90 和 95。](better-notes-project-growth-v06.png)
 
-In some groups, you can draft the summary first, then write the details. For interviews, you might record the material first and add the summary when the findings are clear. Use `00` to record which groups run first and what later groups need from them.
-
-**The numbers record milestone dependencies. A reader can trace later work back to the evidence it used.**
-
-## Let filenames explain their purpose
-
-For related documents, the structure is `NN. Short label：Description`, using a full-width colon. In the illustrative translation `13. Analysis：User needs and points of disagreement.md`, `13` identifies a detailed document in group `1`, `Analysis` marks its role, and the rest names its subject.
-
-Independent clippings, daily reports, and inspection records can use `YYMMDD-Topic`, as in `261119-User interview guide.md`. Date prefixes order parallel material. Numbers show relationships within a project. The [naming vocabulary](REFERENCE.md) and exact naming rules are currently in Chinese; English labels are illustrative, not a validated adaptation.
-
-## Read from the entry point down to the details you need
-
-Start with `00` to find the summary for your task. Then open the detailed documents you need.
-
-![Start at 00, the project entry point. For research, read 10 and open 11, 12, or 13 as needed. For a proposal, read 20 and then open 21.](better-notes-reading-path-v06.png)
-
-This is an agreed reading order. Check which material the AI actually read and whether it understood it correctly.
-
-## How to use Better Notes with an agent
-
-Put the whole `better-notes` folder, including [SKILL.md](SKILL.md) and [REFERENCE.md](REFERENCE.md), in your agent’s skills directory by following its instructions. You can also place the folder in your workspace and ask the agent to read `SKILL.md`, then refer to `REFERENCE.md` for the naming vocabulary as needed. An ordinary local Markdown folder works for the project itself.
-
-If you’re new to Better Notes, ask “How do I get started with Better Notes?” The agent uses the [first-use instructions](SKILL.md#第一次怎么用) to give you a simple example based on what you have. If you already have a task in mind, tell the agent what you want to do.
-
-For higher-stakes tasks or larger sets of documents, add review points before letting the agent change files.
-
-### 1. Ask for a plan first
-
-Start here with an old project, a long document, a batch of materials, or a finished conversation.
+下面是项目推进后的目录示例。文件放在同一个目录，开工时可以先取用当前需要的几份。
 
 ```text
-Please use better-notes to organize the old documents in [test directory].
-Read the material first, then suggest categories, a directory structure, proposed renames, missing entry points or summaries, and anything I need to decide.
-For this round, provide a plan only. Do not create, move, rename, or delete any files.
+用户访谈/
+├── 00. 顶层：项目导航与阅读顺序.md
+├── 01. 背景：为什么做这轮访谈.md
+├── 02. 边界：本轮要回答的问题.md
+├── 10. 调研：全局调研汇总与导读.md
+├── 11. 记录：访谈提纲与样本说明.md
+├── 12. 记录：用户访谈原始记录.md
+├── 13. 分析：用户需求与分歧.md
+├── 20. 方案：全局方案汇总与导读.md
+├── 21. 方案：首版产品改进建议.md
+├── 90. 复盘：全局复盘与留痕.md
+└── 95. 废弃：旧访谈方案留档.md
 ```
 
-If you’re using the files directly from the workspace, replace the first sentence with this prompt.
+有些组适合先写汇总，再展开细节。访谈也可以先记材料，等结论清楚后再补汇总。哪一组先做、后一组会用到哪些成果，都写进 `00. 顶层`。
+
+**编号不只用来排序，也用来记录项目的里程碑依赖：后面的工作应该能够回到前面的依据。**
+
+## 让文件名交代用途
+
+有上下文关系的文档用 `NN. 短词：说明`。在 `13. 分析：用户需求与分歧.md` 里，`13` 表示它是 `1` 组的细节，`分析` 说明这篇的用途，后半句说明具体内容。
+
+彼此平行的剪藏、日报和巡检记录可以用 `YYMMDD-主题`，例如 `261119-用户访谈提纲.md`。日期前缀适合平行材料，编号更适合表达项目内文档的关系。
+
+常用短词可以直接查[命名词表](REFERENCE.md)，不需要自己背下来。
+
+## 从入口读到需要的细节
+
+接手项目时，先从 `00` 找到与任务有关的汇总，再按需打开细节。
+
+![从 00 顶层进入，调研先读 10，再按需看 11、12 或 13；方案先读 20，再打开 21。](better-notes-reading-path-v06.png)
+
+这是一条阅读约定，不是自动检索系统。AI 是否实际读取了正确材料、是否理解准确，仍需要检查。
+
+## 怎么和 Agent 一起用
+
+把整个 `better-notes` 文件夹（含 [SKILL.md](SKILL.md) 和 [REFERENCE.md](REFERENCE.md)）按所用 Agent 的说明放进技能目录。也可以将文件夹放在工作区，要求 Agent 先读 `SKILL.md`，需要查词时再读 `REFERENCE.md`。普通的本地 Markdown 文件夹就可以使用。
+
+刚安装或不知道怎样开始，可以问「Better Notes 怎么用？」Agent 会根据[技能内的上手指引](SKILL.md#第一次怎么用)，结合你手上的材料给一个能马上试的例子。已有具体任务时，直接告诉 Agent 要做什么。
+
+不是越复杂越好。任务越重要、材料越多，越应该增加人工确认。
+
+### 1. 简单调用：先给出一套文档方案
+
+适合整理一个旧项目，也适合处理一份长文、一批材料或一段已经完成的对话。
 
 ```text
-Please read SKILL.md in the better-notes folder first. Consult REFERENCE.md if you need the naming vocabulary, then give me your recommendations.
+请使用 better-notes，整理 [试验目录] 中的旧文档。
+先读材料，给出现有分类、建议目录、改名映射、待补的顶层或汇总，以及需要我判断的事项。
+这一轮只给方案，不创建、移动、重命名或删除文件。
 ```
 
-Review how the proposed documents relate to each other. Confirm the categories, where things go, and the scope of the work before letting the AI proceed in batches.
-
-### 2. Specify project-specific rules
-
-You can set milestones, explain which groups depend on others, and specify how to write the content.
+如果尚未安装技能，把第一句换为：
 
 ```text
-Please use better-notes to organize the project as 00 overview → 10 research → 20 proposals → 90 retrospective.
-For group 10, write the summary first, then expand it into source records and analysis.
-Have group 20 refer to the confirmed conclusions from group 10. Keep facts, inferences, and open questions separate.
-First give me two organizational options and explain how they differ. Wait for me to choose before writing any files.
+请先阅读 better-notes 目录下的 SKILL.md，需要查词时再读 REFERENCE.md，然后给我建议。
 ```
 
-If the project will take several rounds, agree on the goal, scope, and milestones with the agent. For each round, decide what to solve, what to read, and what to write. Close the current group before opening the next one.
+第一轮只看方案，是为了先把上下文关系摊开，由人确认分类、归属和范围，再让 AI 分批执行。
 
-### 3. Carry confirmed results into the next round
+### 2. 进阶用法：指定你的规则
 
-When a project already has dozens of documents, use the level of detail the task calls for. Each level serves a different purpose.
+你可以指定里程碑、组间依赖，以及内容怎么写。
 
-| Document | Its role in the current round |
+```text
+请使用 better-notes，按 00 顶层 → 10 调研 → 20 方案 → 90 复盘组织。
+10 组先写汇总，再展开原始记录和分析。
+20 组引用 10 组已经确认的结论。事实、推断和待确认问题分开写。
+先给两版组织方案，说明差异，等我选定后再写文件。
+```
+
+如果项目要做几轮，可以先和 Agent 确认目标、边界和里程碑。每轮约定要解决的问题、要读的材料和要写的文档，当前组收口后再开下一组。
+
+### 3. 用上下文微操，把每一步的结论接起来
+
+当项目已经有几十篇文档，不需要每轮都把它们全部交给 AI，也不必把所有历史重新塞进一个长 Session。
+
+你可以把不同文档当成不同层级的上下文：
+
+| 文档 | 在这一轮工作里承担什么 |
 | --- | --- |
-| `00` · Project entry point | Goal, current status, document map, reading order, and next step. |
-| `X0` · Group summary | What the group has concluded and where to find the details. |
-| `X1–X9` · Detailed documents | Source records, analyses, proposals, and work results. |
-| `90 / 95` · Retrospective and deprecated material | Lessons learned and proposals or conclusions that have been retired. |
+| `00 顶层` | 项目控制面板：目标、当前状态、内容地图、阅读顺序和下一步 |
+| `X0 组内汇总` | 某一组的工作地图：已经得到什么结论、细节在哪里 |
+| `X1～X9 子文档` | 具体工作材料：原始记录、分析、方案和执行结果 |
+| `90 / 95` | 项目收尾状态：经验、废弃方案和不能再当作现行结论的内容 |
 
-Here is one way to run a round of work.
-
-```text
-You set the goal and scope for this round.
-        ↓
-AI reads 00 to understand where the project stands.
-        ↓
-AI reads the X0 summary relevant to the task.
-        ↓
-AI opens the documents it needs to check or edit.
-        ↓
-AI produces a result for you to review.
-        ↓
-AI records the confirmed result in the detailed document.
-        ↓
-AI updates the X0 summary and, if needed, the project status in 00.
-        ↓
-The next round or new session picks up from the documents.
-```
-
-**Give the AI enough context for the task and record the confirmed result where the next round will find it.** You decide what the AI needs to read, which conclusions hold, and what should become part of the project record.
-
-#### An example: reviewing a product proposal
-
-Suppose the project already has thirty documents, and this round you only want to revise the product proposal. The AI doesn't need to reread every interview record.
-
-You could say:
+一轮工作可以这样推进：
 
 ```text
-For this round, just take a look at 00, 20, and 21. Leave the rest for now. Can you check whether this version of the proposal misses any confirmed user needs, and where the evidence might be thin? Tell me what you find, what it's based on, and which other document you'd need to read. Don't change any files yet.
+人确定本轮目标和范围
+        ↓
+AI 读取 00，了解项目当前状态
+        ↓
+读取与任务有关的 X0 汇总
+        ↓
+只展开需要核对或修改的子文档
+        ↓
+产出本轮结果，由人检查
+        ↓
+把确认结果写回子文档
+        ↓
+更新对应的 X0 汇总；必要时更新 00 当前状态
+        ↓
+下一轮或新会话，再从文档接着做
 ```
 
-If the AI says it needs to check the research evidence, you can follow up:
+**关键不是“读得越多越好”，而是只给当前任务足够的上下文，并把新结果写回正确的位置。**
+
+人始终掌握三个判断：本轮需要 AI 读什么、哪些结论可以成立、哪些内容值得写回项目。
+
+#### 一个具体例子
+
+项目里已经有三十篇文档，本轮只想修改产品方案，不需要 AI 重读全部访谈记录。
+
+你可以这样下指令：
 
 ```text
-Okay, take a look at 13 too. Just check the proposal against the user needs; no need to go through all the original interview records.
+这一轮你先看看 00、20、21 就行，别的先不用翻。帮我看看现在这版方案，有没有漏掉已经确认的需求，哪里证据还不太够。有什么问题、依据是什么、还需要补看哪篇，先跟我说，先别改文件。
 ```
 
-Once you're happy with the conclusions, you can say:
+如果 AI 看完说，需要核对一下调研依据，你接着补一句：
 
 ```text
-That looks good. Put what we've agreed on back into 21 and update the summary in 20 too. If the project's next step has changed, update 00 as well. Leave everything else alone for now.
+那你再看一下 13，对对方案和需求就行，不用把那些原始访谈都翻一遍。
 ```
 
-I call this **context micro-management**. You define the scope, and the AI reads, evaluates, and records the result. For straightforward tasks, the AI can use the rules to choose what to read. Defining the scope yourself is more useful when the task is important, the project is large, or a change will affect other work. It gives you specific points to review while the AI handles more of the work.
+等你觉得结论没问题，再说：
 
-In my own projects, once I started using documents to manage context this way, I found it hard to go back to relying on long conversations alone. That reflects my experience on those projects.
+```text
+嗯，可以。那就把刚才确认的这些写回 21，20 那个汇总也更新一下。要是项目下一步有变化，再把 00 改一下，其他先别动。
+```
 
-## How these rules were developed
+这就是“上下文微操”：人决定范围，AI 读取、判断、写回。它不等于每次都要人工挑文件。简单任务可以让 AI 按规则自己选择；**任务越关键、文档越多、写入影响越大，越适合由人明确范围。**
 
-I started with my own project history. I looked for naming patterns across **more than 5,000 of my documents**, then ran **10 sets of cases** repeatedly. The AI organized the materials, I scored the results, and I revised the rules where the results fell short. I did this over **more than 50 rounds**.
+它不是把人从项目里拿掉，而是让 AI 做得更多时，人仍然能参与关键判断。
 
-![How Better Notes was developed. Review historical documents for naming patterns, have AI organize test cases repeatedly, inspect and score the results, and use the feedback to revise the skill rules.](better-notes-development-process.png)
+在我自己的使用中，一旦开始这样管理上下文，就很难再回到只依赖长对话和 Session 的工作方式。这是个人使用体验，不代表所有项目都会得到相同结果。
 
-Those iterations changed the written skill rules. The model weights stayed the same.
+## 这套规则是怎么形成的
 
-In my own work, Better Notes now handles most routine organization. By my own judgment, the result feels about **80% as good as what I would organize by hand**. I still make the project decisions, judge important conclusions, and review the final result. That figure is a personal estimate from my own use, without a cross-user evaluation.
+Better Notes 不是先设计出一套理论，再寻找例子证明它。
 
-## Scope and limits
+我先回看自己的历史项目文档，从自己过去 **5000+ 篇文档**里提炼命名规律，又用 **10 组案例**反复执行：AI 做整理，我来打分，把不满意的地方继续改成规则，前后迭代了 **50 多轮**。
 
-Long sessions, RAG, vector databases, agent memory, and workflows can handle storage, retrieval, and recall. Better Notes provides the shared project documents that people and AI use to read, review, and resume the work.
+![Better Notes 规则形成过程。回看历史文档提炼命名规律，用案例反复整理，由人检查评分，再把反馈写回规则。](better-notes-development-process.png)
 
-- **Project organization.** The rules are for active projects with a goal. Keep using your own tools for editing, search, clippings, sync, and backups.
-- **Review before reorganizing.** Read old documents before deciding how they relate and what should go into their summaries. For an existing knowledge base, back up first, try a small sample, confirm changes in batches, and check existing links.
-- **Check the work.** Review the facts and conclusions as well as the filenames. Verify which documents the AI actually read.
-- **Keep decisions with people.** You set the goal, judge the result, and approve what gets written back.
+这里训练的是技能规则，不是模型权重。
 
-The agent needs read access to the workspace. Set the directory and scope before it writes. Afterwards, check the categories, links, and contents.
+在我自己的使用中，它已经能承担大部分常规整理工作；我的主观感受是接近手动整理的八成，但项目判断、重要结论和最终验收仍由我完成。这个比例是个人使用体验，不是跨用户效果评测。
 
-If some material is hard to classify or a project is still difficult to pick up after reorganization, share a sanitized directory listing, the request you gave the agent, and the result.
+## 使用边界
+
+长会话、RAG、向量库、Agent Memory 和各种工作流，可以继续承担它们擅长的存储、检索或记忆工作。Better Notes 不替代模型、RAG 或记忆工具，它提供的是一份人和 AI 都能阅读、检查和接续的项目底稿。
+
+- **不是全库知识管理系统。** 它服务有明确目标、需要持续推进的项目，不负责收藏、同步和检索你的所有笔记。
+- **不是笔记软件。** 不提供编辑器、搜索界面、云同步或备份服务。
+- **不是批量改名器。** 旧文档需要先读内容、判断关系；汇总和导读不能凭空生成。
+- **不保证内容质量。** 文件名更清楚，不等于事实和结论更可靠。
+- **不保证 AI 每次都正确执行。** 阅读协议提供共同依据，实际读取结果仍需检查。
+- **不是一键重整整个旧库。** 先备份、做小样本、分批确认，并处理已有链接。
+- **不是让人退出项目。** 它保留人的目标设定、结果判断和写入确认，不替代这些决策。
+
+Agent 需要读取工作区的权限；写入前由你确定目录和范围，写入后检查分类、链接和内容。
+
+如果遇到难归类、整理后仍接不上手的例子，欢迎分享脱敏后的目录、你给 Agent 的请求，以及实际结果。
 
 ---
 
-**As AI takes on more work, people should still be able to understand and review the project.**
+**AI 可以做得更多，但项目不应该变成人读不懂的黑盒。**
 
-If you’re setting up context for a complex project, pick one real project. Write the `00` entry point first, then have a new AI session try to pick up the work from there.
+如果你正在为复杂项目配置上下文，先别急着整理整个知识库。挑一个真实项目，先把 `00. 顶层` 写出来，再让一个新会话试着从这里接手。
 
-Better Notes puts the practices people use to read project notes into a structure AI can follow. Each round starts from an entry point and its supporting material, and leaves the next round with confirmed results and a place to resume.
+Better Notes 让人类项目笔记的阅读经验成为 AI 可以接续的结构，也让 AI 的每一轮工作留下人能理解、判断和继续使用的文档。每一轮都有入口、有依据、有写回的位置，也有下一次接续的起点。
 
-## Better Family & Roadmap
+## Better 家族与路线图
 
-This repository represents one role on an org chart: `truman-skills`, a collection of job descriptions for an AI-powered business management team, released on the same day as this repository.
+这个仓库是一张组织架构图上的一个岗位：`truman-skills`——一个 AI 商业管理团队的岗位说明书（与本仓同日公开）。
 
-Three criteria for inclusion: **effective enough, rare enough, and exemplary enough as a best practice**. The number of stars determines how quickly we open-source more.
+入选标准三连：**足够有效、足够稀缺、足够最佳实践**——Star 的数量，就是开源的速度。
 
-## Author
+## 作者
 
-**YTruman** — CEO @ Yitang, a research organization in the guise of an education company. Y stands for Y-shaped entrepreneur. I have spent nine years studying the scientific principles of business.
+**YTruman** — CEO @ 一堂（Yitang），一家伪装成教育公司的研究机构。Y = Y 型创业者，我做了 9 年的商业科学规律研究。
 
-## License
+## 许可
 
 [MIT](LICENSE)
